@@ -6,7 +6,6 @@ interface Props {
     title: string;
     rootCause: string;
     impact: string;
-    signal: string;
     url: string;
     platform: string;
   };
@@ -29,10 +28,6 @@ const { study } = Astro.props;
   <div class="case-detail">
     <strong>Impact</strong>
     <p>{study.impact}</p>
-  </div>
-  <div class="case-detail">
-    <strong>Why it matters</strong>
-    <p>{study.signal}</p>
   </div>
   <a class="card-link" href={study.url}>Read the public finding</a>
 </article>

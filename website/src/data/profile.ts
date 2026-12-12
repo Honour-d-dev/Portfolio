@@ -81,7 +81,6 @@ export const caseStudies = [
       'Withdrawn LP positions were burned without removing their associated reward allocation from the reward accounting.',
     impact:
       'Later withdrawals could receive inflated reward shares, causing total distributed rewards to exceed accrued rewards and reducing funds available to remaining LPs.',
-    signal: 'Reward-accounting invariants across multi-step withdrawal state transitions',
     url: 'https://cantina.xyz/code/205f8ca3-27fc-4da2-a2e6-0d43e1c60a41/findings/45?preview=code',
     platform: 'Cantina'
   },
@@ -93,7 +92,6 @@ export const caseStudies = [
       'LiquidationLogic._calculateDebt treated debtShares as the underlying debt balance rather than converting between the two units.',
     impact:
       'During maximum liquidation, a position could be marked as no longer borrowing before its full debt was cleared, preventing further liquidation and leaving bad debt in the protocol.',
-    signal: 'Share accounting and liquidation state-transition analysis',
     url: 'https://github.com/sherlock-audit/2024-06-new-scope-judging/issues/445',
     platform: 'Sherlock'
   },
@@ -105,7 +103,6 @@ export const caseStudies = [
       'AutoCompoundingPodLp._getSwapAmount assumed input tokens were already sorted.',
     impact:
       'For incorrectly ordered pairs, the calculation read the wrong Uniswap V2 reserve, causing incorrect swap amounts and unbalanced liquidity additions.',
-    signal: 'External AMM assumptions and token-order invariants',
     url: 'https://github.com/sherlock-audit/2025-01-peapods-finance-judging/issues/421',
     platform: 'Sherlock'
   },
@@ -117,7 +114,6 @@ export const caseStudies = [
       'calculateLpReward used elapsed market time rather than each liquidity position\'s actual active time when assigning rewards.',
     impact:
       'An attacker could provide and remove liquidity in one transaction, potentially with flash-loaned capital, and claim accrued swap fees belonging to longer-term LPs.',
-    signal: 'Time-weighted reward accounting and flash-loan threat modeling',
     url: 'https://cantina.xyz/code/205f8ca3-27fc-4da2-a2e6-0d43e1c60a41/findings/54',
     platform: 'Cantina'
   }
