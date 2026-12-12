@@ -1,0 +1,33 @@
+---
+const path = Astro.url.pathname;
+
+const items = [
+  { href: '/', label: 'Home' },
+  { href: '/work', label: 'Security Work' },
+  { href: '/projects/solrepr', label: 'Projects' },
+  { href: '/blog', label: 'Blog' }
+];
+
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`);
+---
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="/" aria-label="0xHonour home">
+      <span class="brand-mark">0x</span>
+      <span>Honour</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        {items.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>

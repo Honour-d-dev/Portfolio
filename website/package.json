@@ -1,0 +1,23 @@
+{
+  "name": "0xhonour-dev",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal website and technical blog for Honour / 0xHonour.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
+  }
+}

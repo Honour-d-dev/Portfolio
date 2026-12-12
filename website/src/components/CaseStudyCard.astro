@@ -1,0 +1,38 @@
+---
+interface Props {
+  study: {
+    protocol: string;
+    severity: string;
+    title: string;
+    rootCause: string;
+    impact: string;
+    signal: string;
+    url: string;
+    platform: string;
+  };
+}
+
+const { study } = Astro.props;
+---
+
+<article class="case-card">
+  <div class="case-meta">
+    <span>{study.severity}</span>
+    <span aria-hidden="true">·</span>
+    <span>{study.platform}</span>
+  </div>
+  <h3>{study.protocol}: {study.title}</h3>
+  <div class="case-detail">
+    <strong>Root cause</strong>
+    <p>{study.rootCause}</p>
+  </div>
+  <div class="case-detail">
+    <strong>Impact</strong>
+    <p>{study.impact}</p>
+  </div>
+  <div class="case-detail">
+    <strong>Why it matters</strong>
+    <p>{study.signal}</p>
+  </div>
+  <a class="card-link" href={study.url}>Read the public finding</a>
+</article>

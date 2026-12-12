@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MetricGrid from '../components/MetricGrid.astro';
+import CaseStudyCard from '../components/CaseStudyCard.astro';
+import ProtocolWordmarkGrid from '../components/ProtocolWordmarkGrid.astro';
+import { caseStudies, contestHighlights, links, privateProtocolWordmarks, privateReviews, publicProtocolWordmarks, reviewAreas } from '../data/profile';
+---
+
+<BaseLayout
+  title="Security Work"
+  description="Smart contract security work by Honour: private protocol reviews, competitive audit results, and selected high-impact public findings."
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Protocol review and vulnerability research</h1>
+      <p class="lede">
+        My review experience spans lending markets, AMMs, staking and restaking, liquidation and
+        settlement systems, token distribution, oracle-dependent applications, vaults, yield
+        infrastructure, and cross-chain protocols.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Results</h2>
+      <MetricGrid />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Private reviews</h2>
+      <p class="lede">
+        Between January and December 2025, I participated in 17 private, team-based security reviews
+        through <a href={links.bailsec}>BailSec</a>, covering protocols including Kelp, Symbiotic,
+        Camelot, 1inch Fusion, Lista DAO/Moolah, Terminal, Vaultedge, and Parallel.
+      </p>
+      <h3>Reviewed system types</h3>
+      <ul class="review-types">
+        {reviewAreas.map((area) => <li>{area}</li>)}
+      </ul>
+      <p class="private-note">
+        <strong>Confidentiality:</strong> Private client work is confidential by default. Reports and
+        individual findings are not publicly available; engagement details and references can be
+        verified confidentially on request.
+      </p>
+
+      <ProtocolWordmarkGrid
+        title="Private review protocols"
+        items={privateProtocolWordmarks}
+        moreLabel="+9 more reviews"
+        note="Names identify privately reviewed protocols. Inclusion does not imply endorsement or that a public report is available."
+      />
+
+      <details class="ledger-disclosure">
+        <summary>
+          <span class="ledger-summary-text">
+            <span class="ledger-summary-title">Full private review ledger</span>
+            <span class="ledger-summary-meta">{privateReviews.length} reviews · Jan–Dec 2025</span>
+          </span>
+        </summary>
+        <div class="ledger-body">
+          <p class="ledger-note">All {privateReviews.length} engagements are private reports.</p>
+          <div class="table-wrap private-ledger" aria-label="Private review ledger">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Protocol</th>
+                </tr>
+              </thead>
+              <tbody>
+                {privateReviews.map((review) => (
+                  <tr>
+                    <td>{review.date}</td>
+                    <td><strong>{review.protocol}</strong></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Public contests</h2>
+      <p class="lede">
+        Selected top placements across Sherlock, Cantina, Code4rena, and CodeHawks. The full
+        contest history is available through the public audit profiles.
+      </p>
+
+      <ProtocolWordmarkGrid
+        title="Public contest protocols"
+        items={publicProtocolWordmarks}
+        moreLabel="+10 more contests"
+      />
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Date</th>
+              <th>Contest</th>
+              <th>Platform</th>
+              <th>Findings</th>
+            </tr>
+          </thead>
+          <tbody>
+            {contestHighlights.map((contest) => (
+              <tr>
+                <td class="rank">{contest.rank}</td>
+                <td>{contest.date}</td>
+                <td><strong><a href={contest.url}>{contest.contest}</a></strong></td>
+                <td>{contest.platform}</td>
+                <td>{contest.findings}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ul class="link-list" aria-label="Audit profile links">
+        <li><a href={links.sherlock}>Sherlock</a></li>
+        <li><a href={links.cantina}>Cantina</a></li>
+        <li><a href={links.cyfrin}>Cyfrin</a></li>
+        <li><a href={links.code4rena}>Code4rena</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="case-studies">
+    <div class="container">
+      <h2>Selected findings</h2>
+      <p class="lede">
+        Examples of semantic reasoning about protocol invariants rather than surface-level pattern matching.
+      </p>
+      <div class="case-list">
+        {caseStudies.map((study) => <CaseStudyCard study={study} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

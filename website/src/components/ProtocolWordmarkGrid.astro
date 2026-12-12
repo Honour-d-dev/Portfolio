@@ -1,0 +1,27 @@
+---
+import type { ProtocolWordmarkItem } from '../data/profile';
+
+interface Props {
+  title: string;
+  items: ProtocolWordmarkItem[];
+  moreLabel?: string;
+  note?: string;
+}
+
+const { title, items, moreLabel, note } = Astro.props;
+---
+
+<div class="protocol-logos">
+  <div class="protocol-logos-head">
+    <h3>{title}</h3>
+    {moreLabel && <span>{moreLabel}</span>}
+  </div>
+  <ul>
+    {items.map((item) => (
+      <li>
+        <img src={item.wordmark} alt={item.name} loading="lazy" decoding="async" />
+      </li>
+    ))}
+  </ul>
+  {note && <p class="protocol-logos-note">{note}</p>}
+</div>

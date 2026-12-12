@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { links, solreprCapabilities } from '../../data/profile';
+
+const capabilityCards = [
+  ['Parsing', solreprCapabilities[0]],
+  ['Semantic model', solreprCapabilities[1]],
+  ['Type inference', solreprCapabilities[2]],
+  ['Workspace resolution', solreprCapabilities[3]],
+  ['Editor features', solreprCapabilities[4]],
+  ['Incremental analysis', solreprCapabilities[5]],
+] as const;
+---
+
+<BaseLayout
+  title="SolRepr — Solidity Language Server"
+  description="SolRepr is a Rust-based Solidity semantic analyzer and language server implementing parsing, type inference, diagnostics, completion, references, and workspace-aware project resolution."
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>SolRepr: a Solidity language server in Rust</h1>
+      <p class="lede">
+        SolRepr is a modern Solidity language server that models Solidity semantics and types
+        directly. It implements parsing, lowering, resolution, and inference in its own pipeline,
+        using <a href="https://tree-sitter.github.io/"><strong>tree-sitter</strong></a> for recovery-aware parsing and <a href="https://github.com/salsa-rs/salsa"><strong>salsa</strong></a> for incremental computation.
+      </p>
+      <p class="small">
+        Rust · LSP · <a href="https://open-vsx.org/extension/SolRepr/solrepr">1.2k+ Open VSX downloads</a> ·
+        <a href="https://github.com/Honour-d-dev/SolRepr/releases">9 releases</a> · Linux, macOS, Windows
+      </p>
+      <div class="actions">
+        <a class="button primary" href={links.solrepr}>GitHub</a>
+        <a class="button" href="/blog/building-solrepr-without-wrapping-solc">Technical overview</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>What is different</h2>
+      <p class="lede">
+        SolRepr draws on three main references:
+      </p>
+      <ul class="pipeline-list">
+        <li><a href="https://github.com/ethereum/solidity"><strong>solc</strong></a>, the C++ Solidity compiler, for language semantics and compiler architecture.</li>
+        <li><a href="https://github.com/rust-lang/rust-analyzer"><strong>rust-analyzer</strong></a>, for interactive language-server architecture and incremental design patterns.</li>
+        <li><a href="https://github.com/paradigmxyz/solar"><strong>solar</strong></a>, an ongoing Rust implementation of the Solidity compiler, for insight into how parts of solc's architecture translate to Rust.</li>
+      </ul>
+      <p class="muted">
+        Rather than wrapping an external compiler for interactive features, SolRepr owns the full
+        parsing → lowering → resolution → inference pipeline. Semantic state is updated incrementally
+        instead of being recomputed through a full compilation loop on every edit, allowing for a
+        more responsive editor experience.
+      </p>
+      <p class="muted">
+        SolRepr only consults solc for diagnostic completeness, mainly while its inference engine
+        remains early-stage. That compiler pass runs on save, not on every edit.
+      </p>
+      <p class="muted">
+        Owning the pipeline provides a stronger foundation for editor features that depend on precise
+        semantic information, including navigation, completion, diagnostics, and refactoring.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>What it implements</h2>
+      <dl class="capability-list">
+        {capabilityCards.map(([title, capability]) => (
+          <div>
+            <dt>{title}</dt>
+            <dd>{capability}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="text-block">
+        <h2>How it works</h2>
+        <p class="lede">
+          SolRepr combines tree-sitter parsing, a custom high-level intermediate representation,
+          incremental computation with Salsa, and LSP handlers that query semantic facts rather
+          than repeatedly scanning source text.
+        </p>
+        <ol class="pipeline-list">
+          <li>Parse Solidity source with recovery-aware tree-sitter grammar extensions.</li>
+          <li>Resolve files through Foundry/Hardhat workspaces, remappings, and dependency directories.</li>
+          <li>Lower syntax into a HIR that represents definitions, scopes, inheritance, and expressions.</li>
+          <li>Resolve imports, names, members, overloads, and types incrementally.</li>
+          <li>Expose semantic facts through hover, completion, diagnostics, references, rename, and symbols.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="text-block">
+        <h2>Why I built it</h2>
+        <p class="lede">
+          Security review involves moving quickly through unfamiliar Solidity codebases. In practice,
+          the language-server setups I used repeatedly got in the way: crashes, inconsistent
+          responsiveness, and incomplete project-aware navigation slowed down review work.
+        </p>
+        <p class="muted">
+          SolRepr grew out of the need for Solidity tooling that could keep up with reading,
+          navigating, and reasoning about real projects.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

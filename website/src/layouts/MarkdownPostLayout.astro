@@ -1,0 +1,28 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+const { frontmatter } = Astro.props;
+const published = new Date(frontmatter.pubDate);
+const formattedDate = published.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC'
+});
+---
+
+<BaseLayout title={frontmatter.title} description={frontmatter.description} ogType="article">
+  <article class="article-shell">
+    <header class="article-header">
+      <div class="article-meta">
+        <time datetime={published.toISOString()}>{formattedDate}</time>
+        {frontmatter.tags && <span>{frontmatter.tags.join(' · ')}</span>}
+      </div>
+      <h1>{frontmatter.title}</h1>
+      <p class="lede">{frontmatter.description}</p>
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

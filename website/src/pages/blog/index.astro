@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+type BlogPost = {
+  url?: string;
+  frontmatter: {
+    title: string;
+    description: string;
+    pubDate: string;
+    tags?: string[];
+    draft?: boolean;
+  };
+};
+
+const posts = Object.values(import.meta.glob('./*.md', { eager: true }) as Record<string, BlogPost>)
+  .filter((post) => !post.frontmatter.draft)
+  .sort((a, b) => Date.parse(b.frontmatter.pubDate) - Date.parse(a.frontmatter.pubDate));
+---
+
+<BaseLayout
+  title="Technical Blog"
+  description="Technical writing by Honour on smart contract security, Solidity semantics, Rust, developer tooling, and language-server engineering."
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Writing</h1>
+      <p class="lede">
+        Technical writing on audit methodology, protocol correctness, Solidity semantics, Rust, and
+        language-server engineering.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {posts.length > 0 ? (
+        <div class="post-list">
+          {posts.map((post) => (
+            <a class="post-row" href={post.url}>
+              <div class="article-meta">
+                <time datetime={post.frontmatter.pubDate}>
+                  {new Date(post.frontmatter.pubDate).toLocaleDateString('en-GB', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                    timeZone: 'UTC'
+                  })}
+                </time>
+                {post.frontmatter.tags && <span>{post.frontmatter.tags.join(' · ')}</span>}
+              </div>
+              <h2>{post.frontmatter.title}</h2>
+              <p>{post.frontmatter.description}</p>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="notice">
+          <strong>Writing in progress.</strong> The first technical articles are being prepared.
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

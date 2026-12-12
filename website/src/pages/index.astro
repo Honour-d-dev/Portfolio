@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MetricGrid from '../components/MetricGrid.astro';
+import CaseStudyCard from '../components/CaseStudyCard.astro';
+import { caseStudies, links } from '../data/profile';
+
+type BlogPost = {
+  url?: string;
+  frontmatter: {
+    title: string;
+    description: string;
+    pubDate: string;
+    draft?: boolean;
+  };
+};
+
+const featuredStudies = caseStudies.slice(0, 2);
+const latestPost = Object.values(import.meta.glob('./blog/*.md', { eager: true }) as Record<string, BlogPost>)
+  .filter((post) => !post.frontmatter.draft)
+  .sort((a, b) => Date.parse(b.frontmatter.pubDate) - Date.parse(a.frontmatter.pubDate))[0];
+---
+
+<BaseLayout
+  title="Blockchain Infrastructure & Security Research"
+  description="Honour is a blockchain developer and security researcher working across blockchain infrastructure, security, and open-source Solidity developer tooling such as SolRepr."
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-copy">
+        <h1>Blockchain and Security research</h1>
+        <p class="lede">
+          Security researcher and developer with over two years of security experience.
+          Expertise covers blockchain architecture, infrastructure, and systems, with work across a
+          range of blockchain applications. Open-source projects include SolRepr, a modern
+          Solidity language server focused on improving the blockchain developer experience.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="/work">Security work</a>
+          <a class="button" href="/projects/solrepr">SolRepr</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Results</h2>
+      <p class="lede">
+        Private reviews and public contests across lending, AMMs, staking, liquidation,
+        settlement, distribution, and oracle-dependent systems.
+      </p>
+      <MetricGrid large />
+      <ul class="link-list" aria-label="Public audit profiles">
+        <li><a href={links.sherlock}>Sherlock</a></li>
+        <li><a href={links.cantina}>Cantina</a></li>
+        <li><a href={links.cyfrin}>Cyfrin</a></li>
+        <li><a href={links.code4rena}>Code4rena</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Selected findings</h2>
+      <p class="lede">
+        Public contest findings across authorization, accounting, liquidation, and token handling.
+      </p>
+      <div class="case-list">
+        {featuredStudies.map((study) => <CaseStudyCard study={study} />)}
+      </div>
+      <div class="actions">
+        <a class="button" href="/work#case-studies">More</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>SolRepr</h2>
+      <p class="lede">
+        SolRepr is a modern Solidity language server that models Solidity semantics and types
+        directly. It implements parsing, lowering, resolution, and inference in its own pipeline,
+        using tree-sitter for recovery-aware parsing and Salsa for incremental computation.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="/projects/solrepr">Project breakdown</a>
+        <a class="button" href={links.solrepr}>GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Writing</h2>
+      <p class="lede">
+        Technical writing on Solidity semantics, language-server engineering, and developer tooling.
+      </p>
+      {latestPost && (
+        <div class="post-list">
+          <a class="post-row" href={latestPost.url}>
+            <span class="small">
+              <time datetime={latestPost.frontmatter.pubDate}>
+                {new Date(latestPost.frontmatter.pubDate).toLocaleDateString('en-GB', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                  timeZone: 'UTC'
+                })}
+              </time>
+            </span>
+            <h3>{latestPost.frontmatter.title}</h3>
+            <p>{latestPost.frontmatter.description}</p>
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Contact</h2>
+      <p class="lede">
+        For security reviews or blockchain developement and engineering
+        opportunities, email <a href={`mailto:${links.email}`}>{links.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
